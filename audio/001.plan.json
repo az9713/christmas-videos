@@ -1,0 +1,22 @@
+{
+  "chunks": [
+    {"text": "[Intro]\n[Instrumental]", "duration_ms": 6000,
+     "positive_styles": ["instrumental", "gentle orchestral", "music box", "soft pizzicato strings", "celesta", "quiet snowy evening", "curious", "children's animation score"],
+     "negative_styles": ["vocals", "singing", "spoken word", "narration", "drums", "dark", "loud"], "context_adherence": "high"},
+    {"text": "[Verse]\n[Instrumental]", "duration_ms": 14000,
+     "positive_styles": ["instrumental", "playful pizzicato", "bassoon", "light comic", "hopeful tries that fall short"],
+     "negative_styles": ["vocals", "singing", "spoken word", "narration", "drums"], "context_adherence": "high"},
+    {"text": "[Build]\n[Instrumental]", "duration_ms": 11000,
+     "positive_styles": ["instrumental", "staccato woodwinds", "plucked strings", "ticking rhythm", "careful handiwork", "rising"],
+     "negative_styles": ["vocals", "singing", "spoken word", "narration", "heavy drums"], "context_adherence": "high"},
+    {"text": "[Bridge]\n[Instrumental]", "duration_ms": 12000,
+     "positive_styles": ["instrumental", "hush then tender wonder", "soft strings", "celesta", "slow"],
+     "negative_styles": ["vocals", "singing", "spoken word", "narration", "drums"], "context_adherence": "high"},
+    {"text": "[Verse]\n[Instrumental]", "duration_ms": 8000,
+     "positive_styles": ["instrumental", "bouncy", "pizzicato", "flute", "same theme faster"],
+     "negative_styles": ["vocals", "singing", "spoken word", "narration", "heavy drums"], "context_adherence": "high"},
+    {"text": "[Outro]\n[Instrumental]", "duration_ms": 9000,
+     "positive_styles": ["instrumental", "warm strings", "sleigh bells", "heartwarming", "gentle resolve and fade"],
+     "negative_styles": ["vocals", "singing", "spoken word", "narration", "abrupt ending"], "context_adherence": "high"}
+  ]
+}

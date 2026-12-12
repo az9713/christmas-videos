@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Christmas &amp; New Year Animations 2027</title>
+<style>
+:root { --bg: #0b1220; --card: #151d30; --text: #e8edf7; --muted: #9aa7c0; --accent: #ffd27d; --border: #24304a; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: system-ui, "Segoe UI", Arial, sans-serif; line-height: 1.45; }
+main { max-width: 1600px; margin: 0 auto; padding: 24px 16px 8px; }
+h1 { margin: 0 0 6px; font-size: clamp(1.5rem, 4vw, 2.1rem); color: var(--accent); }
+.intro { margin: 0 0 4px; }
+.count { margin: 0 0 18px; color: var(--muted); font-size: 0.95rem; }
+.filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+.label { min-width: 64px; color: var(--muted); font-size: 0.85rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font: inherit; font-size: 0.9rem; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.matches { margin: 14px 0; color: var(--muted); font-size: 0.9rem; }
+.status { color: var(--muted); padding: 24px 0; }
+.status.error { color: var(--accent); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+.card { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; color: inherit; text-decoration: none; transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease; }
+.card:hover, .card:focus-visible { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45); border-color: var(--accent); }
+.poster { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--bg); }
+.body { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px 14px; flex: 1; }
+.num { font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.title { margin: 0; font-size: 1.05rem; }
+.caption { margin: 0; color: var(--muted); font-size: 0.92rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+.tag { font-size: 0.75rem; padding: 2px 8px; border: 1px solid var(--border); border-radius: 999px; color: var(--muted); }
+.empty { color: var(--muted); padding: 24px 0; }
+footer { max-width: 1600px; margin: 0 auto; padding: 16px 16px 32px; border-top: 1px solid var(--border); margin-top: 36px; color: var(--muted); font-size: 0.9rem; }
+footer a { color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Christmas &amp; New Year Animations 2027</h1>
+<p class="intro">Short animations made only with code. Pick a card to play it.</p>
+<p class="count" id="total"></p>
+</header>
+<section id="filters" aria-label="Filters">
+<div class="filter-row" role="group" aria-labelledby="lbl-subject"><span class="label" id="lbl-subject">Subject</span><div class="chips" id="subject-chips"></div></div>
+<div class="filter-row" role="group" aria-labelledby="lbl-style"><span class="label" id="lbl-style">Style</span><div class="chips" id="style-chips"></div></div>
+<div class="filter-row" role="group" aria-labelledby="lbl-kind"><span class="label" id="lbl-kind">Kind</span><div class="chips" id="kind-chips"></div></div>
+</section>
+<p class="matches" id="matches" aria-live="polite"></p>
+<p class="status" id="status">Loading animations...</p>
+<div class="grid" id="grid"></div>
+<p class="empty" id="empty" hidden>No animation matches these filters.</p>
+<h2>Earlier short pieces</h2>
+<p class="intro">14 short animations from the first version of the project. They have no sound and no captions.</p>
+<div class="grid">
+<a class="card" href="old/p/001-snowman-scarf.html"><img class="poster" src="old/posters/001.jpg" width="640" height="360" loading="lazy" alt=""><span class="body"><span class="title">The Snowman Who Wanted a Scarf</span><span class="caption">36 s</span></span></a>
+<a class="card" href="old/p/002-how-a-snowflake-grows.html"><img class="poster" src="old/posters/002.jpg" width="640" height="360" loading="lazy" alt=""><span class="body"><span class="title">How a Snowflake Grows</span><span class="caption">14 s</span></span></a>
+<a class="card" href="old/p/007-sweater-snowfall.html"><img class="poster" src="old/posters/007.jpg" width="640" height="360" loading="lazy" alt=""><span class="body"><span class="title">Sweater Snowfall</span><span class="caption">12 s</span></span></a>
+<a class="card" href="old/p/008-snowball-juggle.html"><img class="poster" src="old/posters/008.jpg" width="640" height="360" loading="lazy" alt=""><span class="body"><span class="title">Snowball Juggle</span><span class="caption">10 s</span></span></a>
+<a class="card" href="old/p/009-dawn-over-snowfield.html"><img class="poster" src="old/posters/009.jpg" width="640" height="360" loading="lazy" alt=""><span class="body"><span class="title">Dawn Over the Snowfield</span><span class="caption">20 s</span></span></a>
+<a class="card" href="old/p/010-falling-through-flakes.html"><img class="poster" src="old/posters/010.jpg" width="640" height="360" loading="lazy" alt=""><span class="body"><span class="title">Falling Through Flakes</span><span class="caption">15 s</span></span></a>
+<a class="card" href="old/p/012-sleigh-flight-plan.html"><img class="poster" src="old/posters/012.jpg" width="640" height="360" loading="lazy" alt=""><span class="body"><span class="title">Sleigh Flight Plan</span><span class="caption">14 s</span></span></a>
+<a class="card" href="old/p/025-robin-in-the-birch.html"><img class="poster" src="old/posters/025.jpg" width="640" height="360" loading="lazy" alt=""><span class="body"><span class="title">Robin in the Birch</span><span class="caption">20 s</span></span></a>
+<a class="card" href="old/p/036-lighthouse-in-the-snow.html"><img class="poster" src="old/posters/036.jpg" width="640" height="360" loading="lazy" alt=""><span class="body"><span class="title">Lighthouse in the Snow</span><span class="caption">18 s</span></span></a>
+<a class="card" href="old/p/038-disco-tree.html"><img class="poster" src="old/posters/038.jpg" width="640" height="360" loading="lazy" alt=""><span class="body"><span class="title">Disco Tree</span><span class="caption">10 s</span></span></a>
+<a class="card" href="old/p/040-bokeh-tree.html"><img class="poster" src="old/posters/040.jpg" width="640" height="360" loading="lazy" alt=""><span class="body"><span class="title">Bokeh Tree</span><span class="caption">12 s</span></span></a>
+<a class="card" href="old/p/043-eight-bit-fireworks.html"><img class="poster" src="old/posters/043.jpg" width="640" height="360" loading="lazy" alt=""><span class="body"><span class="title">8-Bit Fireworks</span><span class="caption">12 s</span></span></a>
+<a class="card" href="old/p/044-clock-strikes-twelve.html"><img class="poster" src="old/posters/044.jpg" width="640" height="360" loading="lazy" alt=""><span class="body"><span class="title">Clock Strikes Twelve</span><span class="caption">12 s</span></span></a>
+<a class="card" href="old/p/048-party-popper.html"><img class="poster" src="old/posters/048.jpg" width="640" height="360" loading="lazy" alt=""><span class="body"><span class="title">Party Popper</span><span class="caption">10 s</span></span></a>
+</div>
+</main>
+<footer>
+<p>Every animation is drawn by code in one HTML page. No video files. 3d pieces use three.js. <a href="https://github.com/az9713/christmas-videos">Source on GitHub</a></p>
+</footer>
+<script>
+const PALETTES = {
+  holly: { night: '#10231c', paper: '#f4efe1', a: '#1f6b4a', b: '#c62f2d', c: '#e9b949', spark: '#fff6d6' },
+  midnight: { night: '#0b1535', paper: '#eef3fb', a: '#23408f', b: '#6fa8dc', c: '#c9d8f0', spark: '#ffe9a8' },
+  candy: { night: '#3a0d14', paper: '#fff8f5', a: '#d7263d', b: '#ff8fa3', c: '#7fd1c1', spark: '#ffffff' },
+  aurora: { night: '#071a2b', paper: '#e9fbf4', a: '#1fd6a3', b: '#7b5cff', c: '#ff5fa8', spark: '#d8fff0' },
+  ginger: { night: '#2b1a10', paper: '#f8ead2', a: '#a8612e', b: '#e9c79a', c: '#d94f3a', spark: '#fff4dc' },
+  frost: { night: '#12303f', paper: '#f2fbfd', a: '#4fb3c8', b: '#a6e1ec', c: '#7a8fd6', spark: '#ffffff' },
+  plum: { night: '#1d1030', paper: '#f7f0e6', a: '#6b3fa0', b: '#d4a12a', c: '#e56b8a', spark: '#fff0b8' },
+  citrus: { night: '#14142b', paper: '#fffbe8', a: '#ff9f1c', b: '#ffd23f', c: '#2ec4b6', spark: '#ff4d6d' },
+  dawn: { night: '#2a1b3d', paper: '#fff1e6', a: '#f28482', b: '#f6bd60', c: '#84a59d', spark: '#f7ede2' },
+  silver: { night: '#0e0f14', paper: '#f5f5f2', a: '#8d99ae', b: '#d9dde4', c: '#2b2d42', spark: '#ef233c' }
+};
+const SUBJECTS = [['all', 'All'], ['snow', 'Snow'], ['santa', 'Santa'], ['animals', 'Winter animals'], ['lights', 'Lights'], ['newyear', 'New Year']];
+const KINDS = [['all', 'All'], ['loop', 'Loops'], ['story', 'Stories']];
+const state = { subject: 'all', style: 'all', kind: 'all' };
+const cards = [];
+const $ = id => document.getElementById(id);
+
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function pad3(n) {
+  return String(n).padStart(3, '0');
+}
+
+function flatBlock(pal, title) {
+  const block = el('div', 'poster');
+  block.setAttribute('role', 'img');
+  block.setAttribute('aria-label', title);
+  block.style.background = `linear-gradient(90deg, ${pal.a} 0 33.3%, ${pal.b} 33.3% 66.6%, ${pal.c} 66.6%)`;
+  return block;
+}
+
+function makeCard(m) {
+  const pad = pad3(m.n);
+  const pal = PALETTES[m.palette] || PALETTES.midnight;
+  const link = document.createElement('a');
+  link.className = 'card';
+  link.href = `p/${pad}-${m.slug}.html`;
+
+  const img = document.createElement('img');
+  img.className = 'poster';
+  img.src = `posters/${pad}.jpg`;
+  img.width = 640;
+  img.height = 360;
+  img.loading = 'lazy';
+  img.alt = m.title;
+  img.addEventListener('error', () => img.replaceWith(flatBlock(pal, m.title)));
+
+  const body = el('div', 'body');
+  const tags = el('div', 'tags');
+  tags.append(el('span', 'tag', m.style), el('span', 'tag', m.kind), el('span', 'tag', `${m.dur} s`));
+  body.append(el('span', 'num', `No. ${pad}`), el('h2', 'title', m.title), el('p', 'caption', m.caption), tags);
+  link.append(img, body);
+  return { el: link, m };
+}
+
+function buildRow(containerId, options, key) {
+  const row = $(containerId);
+  for (const [value, label] of options) {
+    const button = el('button', 'chip', label);
+    button.type = 'button';
+    button.dataset.key = key;
+    button.dataset.value = value;
+    row.appendChild(button);
+  }
+}
+
+function matches(m) {
+  return (state.subject === 'all' || m.subject === state.subject)
+    && (state.style === 'all' || m.style === state.style)
+    && (state.kind === 'all' || m.kind === state.kind);
+}
+
+function render() {
+  document.querySelectorAll('.chip').forEach(b => {
+    b.setAttribute('aria-pressed', String(state[b.dataset.key] === b.dataset.value));
+  });
+  let shown = 0;
+  for (const c of cards) {
+    c.el.hidden = !matches(c.m);
+    if (!c.el.hidden) shown++;
+  }
+  $('matches').textContent = `Showing ${shown} of ${cards.length}`;
+  $('empty').hidden = shown > 0;
+}
+
+function showError() {
+  const status = $('status');
+  status.classList.add('error');
+  status.textContent = 'Could not load manifest.json. Open this page through a web server, not as a file.';
+}
+
+async function load() {
+  let items;
+  try {
+    const res = await fetch('manifest.json');
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const built = await (await fetch('p/built.json')).json();
+    items = (await res.json()).filter(m => built.includes(m.n)).sort((a, b) => a.n - b.n);
+  } catch (err) {
+    showError();
+    return;
+  }
+  const styles = [...new Set(items.map(m => m.style))];
+  buildRow('subject-chips', SUBJECTS, 'subject');
+  buildRow('style-chips', [['all', 'All'], ...styles.map(s => [s, s])], 'style');
+  buildRow('kind-chips', KINDS, 'kind');
+  for (const m of items) {
+    const card = makeCard(m);
+    cards.push(card);
+    $('grid').appendChild(card.el);
+  }
+  $('total').textContent = `${items.length} of 100 stories finished`;
+  $('status').hidden = true;
+  render();
+}
+
+$('filters').addEventListener('click', e => {
+  const button = e.target.closest('button.chip');
+  if (!button) return;
+  state[button.dataset.key] = button.dataset.value;
+  render();
+});
+
+load();
+</script>
+</body>
+</html>

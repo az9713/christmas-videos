@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8-Bit Fireworks</title></head>
+<body>
+<script>window.__M={"n":43,"slug":"eight-bit-fireworks","title":"8-Bit Fireworks","caption":"Tiny squares, big sky.","subject":"newyear","style":"pixel","palette":"holly","kind":"loop","tech":"2d","dur":12,"brief":"Dark ground: deep green-black night over a pixel city skyline with a few gold windows, and a river in the lower quarter. Six rockets per loop launch from behind the skyline at staggered, wrapped times: each rises as a single cream pixel with a 3-pixel fading tail, then bursts into a symmetric pattern that expands for 1 s and fades by dithering: a ring, a diamond, a pine-tree shape, a snowflake, a heart, a spiral, in red, gold and green. Each burst is mirrored in the river as a shorter, wavier, dimmer copy that shifts one pixel sideways on alternate rows. Skyline edges catch a 1-pixel rim of the burst colour.","prev":"040-bokeh-tree","next":"044-clock-strikes-twelve","pal":{"night":"#10231c","paper":"#f4efe1","a":"#1f6b4a","b":"#c62f2d","c":"#e9b949","spark":"#fff6d6"}};</script>
+<script>
+// kit/player.js — shared player. tools/build.mjs inlines it into every p/NNN-slug.html.
+// The build sets window.__M (manifest entry + prev, next, pal) before this script runs.
+// A piece calls piece(def) once. See HANDOFF.md sections 4 and 12.
+(function () {
+  'use strict';
+  const M = window.__M;
+  const W = 1280, H = 720, FPS = 30, TAU = Math.PI * 2;
+  const frames = Math.round(M.dur * FPS);
+  const q = new URLSearchParams(location.search);
+  const frozen = q.has('t');
+
+  // ---- kit helpers ----
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const lerp = (a, b, x) => a + (b - a) * x;
+  const map = (x, a, b, c, d) => c + (d - c) * (x - a) / (b - a);
+  const smooth = (e0, e1, x) => { const u = clamp((x - e0) / (e1 - e0)); return u * u * (3 - 2 * u); };
+  const fract = x => x - Math.floor(x);
+  const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const hex2 = v => Math.round(clamp(v, 0, 255)).toString(16).padStart(2, '0');
+  const mix = (a, b, x) => { const p = rgb(a), r = rgb(b); return '#' + p.map((v, i) => hex2(lerp(v, r[i], x))).join(''); };
+  const alpha = (h, a) => { const [r, g, b] = rgb(h); return `rgba(${r},${g},${b},${a})`; };
+  const rng = seed => { let s = (seed >>> 0) || 1; return () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+  const hash = i => fract(Math.sin(i * 127.1 + 311.7) * 43758.5453123);
+  const h2 = (x, y) => hash(x * 157.31 + y * 113.97);
+  const noise = (x, y) => {
+    const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+    const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+    return lerp(lerp(h2(xi, yi), h2(xi + 1, yi), u), lerp(h2(xi, yi + 1), h2(xi + 1, yi + 1), u), v);
+  };
+  const ease = {
+    in: x => x * x * x,
+    out: x => 1 - Math.pow(1 - x, 3),
+    inOut: x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2,
+    back: x => { const c = 1.70158; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); },
+    bounce: x => { const n = 7.5625, d = 2.75; if (x < 1 / d) return n * x * x; if (x < 2 / d) return n * (x -= 1.5 / d) * x + 0.75; if (x < 2.5 / d) return n * (x -= 2.25 / d) * x + 0.9375; return n * (x -= 2.625 / d) * x + 0.984375; },
+    elastic: x => x <= 0 ? 0 : x >= 1 ? 1 : Math.pow(2, -10 * x) * Math.sin((x * 10 - 0.75) * TAU / 3) + 1,
+  };
+  const layer = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c.getContext('2d'); };
+
+  // ---- page ----
+  const css = document.createElement('style');
+  css.textContent = `html,body{margin:0;height:100%;background:#000;overflow:hidden}
+canvas{position:absolute;display:block}
+#ov{position:fixed;left:0;right:0;bottom:0;padding:14px 20px;font:15px system-ui,"Segoe UI",Arial,sans-serif;color:#eee;
+background:linear-gradient(transparent,rgba(0,0,0,.65));transition:opacity .6s;display:flex;gap:18px;align-items:flex-end}
+#ov b{font-size:18px;display:block}#ov span{flex:1}#ov a{color:#ddd;text-decoration:none}#ov a:hover{color:#fff}
+#err{position:fixed;inset:20px;color:#fff;background:#600;font:13px monospace;white-space:pre-wrap;padding:16px;overflow:auto}`;
+  document.head.appendChild(css);
+  const cv = document.createElement('canvas');
+  document.body.appendChild(cv);
+  let ov = null;
+  if (!frozen) {
+    ov = document.createElement('div');
+    ov.id = 'ov';
+    const esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+    ov.innerHTML = `<span><b>${esc(M.title)}</b>${esc(M.caption)}</span>` +
+      `<a href="${esc(M.prev)}.html">&larr; prev</a><a href="../../index.html">all</a><a href="${esc(M.next)}.html">next &rarr;</a>`;
+    document.body.appendChild(ov);
+  }
+  const showError = msg => { console.error(msg); const e = document.createElement('div'); e.id = 'err'; e.textContent = msg; document.body.appendChild(e); };
+
+  window.piece = function (def) {
+    const poster = def.poster != null ? def.poster : (M.kind === 'loop' ? 0.5 : 0.7) * M.dur;
+    window.__meta = { n: M.n, frames, dur: M.dur, poster, kind: M.kind, tech: M.tech };
+    let render;
+
+    if (M.tech === 'glsl') {
+      const gl = cv.getContext('webgl', { alpha: false, antialias: false, preserveDrawingBuffer: true });
+      if (!gl) return showError('WebGL is not available.');
+      const head = 'precision highp float;\nuniform float u_time;\nuniform float u_phase;\nuniform vec2 u_res;\nuniform vec3 u_pal[6];\n';
+      const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+      const vs = sh(gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}');
+      const fs = sh(gl.FRAGMENT_SHADER, head + def.frag);
+      if (!gl.getShaderParameter(fs, gl.COMPILE_STATUS)) {
+        const off = head.split('\n').length - 1;
+        const log = gl.getShaderInfoLog(fs).replace(/(\d+):(\d+)/g, (m, a, l) => `${a}:${l - off}`);
+        return showError(`Shader compile failed in ${String(M.n).padStart(3, '0')}-${M.slug} (line numbers are lines of frag):\n${log}`);
+      }
+      const pr = gl.createProgram();
+      gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.linkProgram(pr);
+      if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return showError('Shader link failed:\n' + gl.getProgramInfoLog(pr));
+      gl.useProgram(pr);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+      const U = n => gl.getUniformLocation(pr, n);
+      const pal = ['night', 'paper', 'a', 'b', 'c', 'spark'].flatMap(k => rgb(M.pal[k]).map(v => v / 255));
+      gl.uniform3fv(U('u_pal'), pal);
+      render = f => {
+        gl.viewport(0, 0, cv.width, cv.height);
+        gl.uniform1f(U('u_time'), f / FPS);
+        gl.uniform1f(U('u_phase'), f / frames);
+        gl.uniform2f(U('u_res'), cv.width, cv.height);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      };
+    } else {
+      const ctx = cv.getContext('2d', { alpha: false });
+      const k = { ctx, W, H, dur: M.dur, frames, pal: M.pal, mix, alpha, rng, hash, noise, ease, clamp, lerp, map, smooth, fract, TAU, layer };
+      const state = def.setup ? def.setup(k) : undefined;
+      render = f => {
+        ctx.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0);
+        ctx.save(); def.draw(k, f, f / FPS, state); ctx.restore();
+      };
+    }
+
+    // ---- letterbox: 16:9 in the window, backing store x devicePixelRatio (cap 2) ----
+    let cur = 0;
+    const fit = () => {
+      const vw = innerWidth, vh = innerHeight, s = Math.min(vw / W, vh / H);
+      const w = Math.round(W * s), h = Math.round(H * s), d = Math.min(devicePixelRatio || 1, 2);
+      Object.assign(cv.style, { width: w + 'px', height: h + 'px', left: ((vw - w) >> 1) + 'px', top: ((vh - h) >> 1) + 'px' });
+      cv.width = Math.round(w * d); cv.height = Math.round(h * d);
+      render(cur);
+    };
+    // Seek hook for tools/check.mjs: draws frame f and stops playback.
+    window.__show = f => { paused = true; cur = f; render(f); };
+    let paused = false;
+    addEventListener('resize', fit);
+    fit();
+
+    if (frozen) {
+      cur = Math.min(frames - 1, Math.max(0, Math.round(parseFloat(q.get('t')) * FPS) || 0));
+      paused = true; render(cur);
+      window.__ready = true;
+      return;
+    }
+
+    // ---- playback ----
+    let base = performance.now(), pauseAt = 0;
+    const toggle = () => { if (paused) { base += performance.now() - pauseAt; paused = false; } else { pauseAt = performance.now(); paused = true; } };
+    addEventListener('click', e => { if (!e.target.closest('a')) toggle(); });
+    addEventListener('keydown', e => { if (e.code === 'Space') { e.preventDefault(); toggle(); } });
+    let hideT = 0;
+    const wake = () => { ov.style.opacity = 1; clearTimeout(hideT); hideT = setTimeout(() => { ov.style.opacity = 0; }, 3000); };
+    addEventListener('pointermove', wake); wake();
+    const tick = now => {
+      if (!paused) {
+        const f = Math.floor((now - base) / 1000 * FPS) % frames;
+        if (f !== cur) { cur = f; render(f); }
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+})();
+
+</script>
+<script>
+// 043 8-Bit Fireworks — pixel, palette holly, loop 12 s.
+// 160x90 layer, nearest-neighbour upscale. Six rockets, one every 2 s (launch T = 0.5 + 2i),
+// so the loop holds them exactly. Everything is a function of mod(t - T, 12) with t stepped
+// at 15 fps. Fade is Bayer dither only; no alpha, no arcs. 9 colours in total.
+piece({
+  poster: 5.2,
+  setup(k) {
+    const P = k.pal, mx = k.mix, TAU = k.TAU;
+    const C = { night: P.night, s2: mx(P.night, P.a, 0.2), s3: mx(P.night, P.a, 0.42), bld: mx(P.night, '#000000', 0.45),
+      gold: P.c, red: P.b, grn: mx(P.a, P.spark, 0.35), cream: P.spark };
+    const BY = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map(v => (v + 0.5) / 16);
+    const bay = (x, y) => BY[((y & 3) << 2) | (x & 3)];
+    const RY = 66;                                    // water line
+
+    // ---- unit-size point sets, mirror-symmetric: [x, y, 0 primary | 1 secondary] ----
+    const ring = [], diamond = [], pine = [], flake = [], heart = [], spiral = [];
+    for (let i = 0; i < 30; i++) ring.push([Math.cos(i / 30 * TAU), Math.sin(i / 30 * TAU), 0]);
+    for (let i = 0; i < 12; i++) ring.push([Math.cos((i + 0.5) / 12 * TAU) * 0.55, Math.sin((i + 0.5) / 12 * TAU) * 0.55, 1]);
+    const dia = (r, n, c) => { const v = [[r, 0], [0, r], [-r, 0], [0, -r]];
+      for (let e = 0; e < 4; e++) for (let s = 0; s < n; s++) { const a = v[e], b = v[(e + 1) % 4];
+        diamond.push([a[0] + (b[0] - a[0]) * s / n, a[1] + (b[1] - a[1]) * s / n, c]); } };
+    dia(1, 8, 0); dia(0.5, 4, 1);
+    for (const [y0, y1, w] of [[-1, -0.35, 0.45], [-0.55, 0.2, 0.7], [-0.1, 0.75, 0.95]]) {
+      for (let s = 0; s <= 6; s++) { const y = y0 + (y1 - y0) * s / 6, x = w * s / 6; pine.push([x, y, 0]); if (x > 0) pine.push([-x, y, 0]); }
+      for (let s = 1; s < 6; s++) { const x = w * s / 6; pine.push([x * 0.9, y1, 0], [-x * 0.9, y1, 0]); }
+    }
+    for (let s = 0; s < 4; s++) pine.push([0, 0.78 + s * 0.07, 1]);
+    for (let j = 0; j < 6; j++) {
+      const a = -Math.PI / 2 + j * TAU / 6, d = [Math.cos(a), Math.sin(a)];
+      for (const r of [0.2, 0.4, 0.6, 0.8, 1]) flake.push([d[0] * r, d[1] * r, 0]);
+      for (const r of [0.5, 0.78]) for (const sg of [-1, 1]) {
+        const b = [Math.cos(a + sg * 1.047), Math.sin(a + sg * 1.047)];
+        for (const m of [0.14, 0.28]) flake.push([d[0] * r + b[0] * m, d[1] * r + b[1] * m, 1]);
+      }
+    }
+    const hr = (sc, n, c) => { for (let i = 0; i < n; i++) { const a = i / n * TAU, s = Math.sin(a);
+      heart.push([s * s * s * 16 / 17 * sc, (-(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)) / 17 + 0.12) * sc, c]); } };
+    hr(1, 38, 0); hr(0.5, 14, 1);
+    for (let j = 0; j < 2; j++) for (let i = 0; i < 24; i++) {
+      const u = i / 24, a = u * 2.6 * Math.PI + j * Math.PI, r = 0.12 + 0.88 * u;
+      spiral.push([Math.cos(a) * r, Math.sin(a) * r, u < 0.25 ? 1 : 0]);
+    }
+    spiral.push([0, 0, 1]);
+    // launch time, burst centre, radius, points, primary and secondary colour
+    const B = [
+      { T: 0.5, x: 44, y: 26, R: 20, p: ring, c: [C.red, C.gold] },
+      { T: 2.5, x: 114, y: 24, R: 22, p: diamond, c: [C.gold, C.cream] },
+      { T: 4.5, x: 80, y: 32, R: 23, p: pine, c: [C.grn, C.gold] },
+      { T: 6.5, x: 28, y: 28, R: 22, p: flake, c: [C.gold, C.cream] },
+      { T: 8.5, x: 124, y: 30, R: 20, p: heart, c: [C.red, C.cream] },
+      { T: 10.5, x: 72, y: 24, R: 21, p: spiral, c: [C.grn, C.gold] },
+    ];
+    B.forEach((b, i) => { b.lx = b.x + Math.round((k.hash(i + 3) - 0.5) * 10); });
+
+    // ---- static layers: sky with dither bands, and the city + river (transparent above) ----
+    const sky = k.layer(160, 90), city = k.layer(160, 90);
+    const col = [C.night, C.s2, C.s3];
+    for (let y = 0; y < RY; y++) for (let x = 0; x < 160; x++) {
+      const lv = Math.pow(y / RY, 1.5) * 2, b = Math.min(1, Math.floor(lv)), fr = Math.round((lv - b) * 4) / 4;
+      sky.fillStyle = bay(x, y) < fr ? col[b + 1] : col[b]; sky.fillRect(x, y, 1, 1);
+    }
+    sky.fillStyle = C.night; sky.fillRect(0, RY, 160, 24);
+    const r = k.rng(43), top = new Array(160).fill(RY);
+    for (let x = 0; x < 160;) {
+      const w = 8 + Math.floor(r() * 7), h = 12 + Math.floor(r() * 20), x1 = Math.min(160, x + w);
+      city.fillStyle = C.bld; city.fillRect(x, RY - h, x1 - x, h);
+      city.fillStyle = C.s3; city.fillRect(x, RY - h, x1 - x, 1);
+      for (let c = x; c < x1; c++) top[c] = RY - h;
+      if (r() < 0.35) { const ax = x + 2 + Math.floor(r() * (w - 4)); city.fillStyle = C.bld; city.fillRect(ax, RY - h - 4, 1, 4); top[ax] = RY - h - 4; }
+      for (let wy = RY - h + 3; wy < RY - 2; wy += 4) for (let wx = x + 2; wx < x1 - 1; wx += 3)
+        if (r() < 0.1) { city.fillStyle = C.gold; city.fillRect(wx, wy, 1, 2); }
+      x = x1;
+    }
+    city.fillStyle = C.night; city.fillRect(0, RY, 160, 24);
+    city.fillStyle = C.s3; city.fillRect(0, RY, 160, 1);
+    for (const [wy, ph] of [[70, 0], [74, 3], [78, 1], [83, 2], [87, 0]]) for (let x = ph * 5; x < 160; x += 17) { city.fillStyle = C.s2; city.fillRect(x, wy, 6 + (x % 3), 1); }
+    const stars = []; for (let i = 0; i < 16; i++) stars.push({ x: Math.floor(k.hash(i * 5 + 1) * 158) + 1, y: 3 + Math.floor(k.hash(i * 5 + 2) * 36), n: 2 + (i % 3), h: k.hash(i * 5 + 4) });
+    return { L: k.layer(160, 90), sky, city, C, B, top, stars, bay, RY };
+  },
+  draw(k, f, t, s) {
+    const { L, C, B, top, bay, RY } = s, fq = Math.floor(f / 2) * 2, tt = fq / 30, rt = Math.floor(f / 2);
+    const px = (c, x, y, w = 1, h = 1) => { x = Math.round(x); y = Math.round(y); if (x < 0 || y < 0 || x > 159 || y > 89) return; L.fillStyle = c; L.fillRect(x, y, w, h); };
+    L.drawImage(s.sky.canvas, 0, 0);
+    for (const st of s.stars) if (k.fract(tt / 12 * st.n + st.h) < 0.65) px(C.cream, st.x, st.y);
+
+    const refl = [], rims = [];
+    B.forEach((b, i) => {
+      const tau = ((tt - b.T) % 12 + 12) % 12;
+      if (tau < 1) {                                          // rocket: cream head, 3-pixel fading tail
+        const pos = u => [Math.round(k.lerp(b.lx, b.x, u)), Math.round(k.lerp(RY, b.y, k.ease.out(u)))];
+        const [hx, hy] = pos(tau);
+        px(C.cream, hx, hy);
+        [C.gold, C.gold, C.red].forEach((c, j) => { const u = tau - 0.075 * (j + 1); if (u < 0) return; const [x, y] = pos(u); if (j < 2 || bay(x, y) < 0.5) px(c, x, y); });
+        return;
+      }
+      const tb = tau - 1;
+      if (tb > 3) return;
+      const R = b.R * k.ease.out(Math.min(1, tb)), age = Math.max(0, tb - 0.8), drop = 5 * age * age * 0.5;
+      const fade = k.smooth(1.0, 2.8, tb);
+      if (tb < 0.14) { px(C.cream, b.x - 1, b.y - 1, 3, 3); }   // 2-frame core flash, small
+      b.p.forEach((p, j) => {
+        const x = Math.round(b.x + p[0] * R), y = Math.round(b.y + p[1] * R + drop);
+        if (bay(x + 1, y + 2) + k.hash(i * 97 + j) * 0.25 < fade) return;
+        const c = b.c[p[2]], big = tb < 0.9 && p[2] === 0;
+        px(c, x, y, big ? 2 : 1, big ? 2 : 1);
+        refl.push([x, y, c]);
+      });
+      rims.push({ x: b.x, c: b.c[0], g: Math.exp(-tb * 1.1) });
+    });
+    L.drawImage(s.city.canvas, 0, 0);
+
+    // rim light: top edge pixel of each skyline column takes the burst colour
+    for (let x = 0; x < 160; x++) {
+      let best = null, ba = 0;
+      for (const r of rims) { const a = r.g * Math.max(0, 1 - Math.abs(x - r.x) / 70); if (a > ba) { ba = a; best = r; } }
+      if (best && ba > 0.18 && top[x] < RY && bay(x, top[x]) < ba * 1.4) px(best.c, x, top[x]);
+    }
+    // river: half-height mirror, dithered dim, 1 px sideways shift on alternate rows
+    for (const [x, y, c] of refl) {
+      const yr = Math.round(RY + (RY - y) * 0.4);
+      if (yr <= RY || yr > 89 || ((x + yr) & 1)) continue;
+      px(c, x + (((yr + (rt >> 1)) & 1) ? 1 : -1), yr);
+    }
+
+    const ctx = k.ctx; ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(L.canvas, 0, 0, k.W, k.H);
+  }
+});
+
+</script>
+</body></html>

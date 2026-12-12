@@ -1,0 +1,13 @@
+{
+ "n": 0,
+ "slug": "3d-test",
+ "title": "3d kit test",
+ "caption": "Test of the 3d kit: a felt figure picks up a bauble in the snow.",
+ "subject": "test",
+ "style": "felt",
+ "palette": "holly",
+ "kind": "story",
+ "tech": "3d",
+ "dur": 12,
+ "captions": [{ "t": 6, "text": "Got it!" }]
+}

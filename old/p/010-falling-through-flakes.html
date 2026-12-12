@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Falling Through Flakes</title></head>
+<body>
+<script>window.__M={"n":10,"slug":"falling-through-flakes","title":"Falling Through Flakes","caption":"Fly slowly through a sky full of snow crystals.","subject":"snow","style":"glow-shader","palette":"silver","kind":"loop","tech":"glsl","dur":15,"brief":"The camera drifts forward through five depth layers of six-fold snow crystals drawn as signed-distance shapes (hexagonal symmetry by folding the angle). Near layers are large and blurred, the middle layer is sharp, far layers are small points: a depth-of-field look in silver and pale grey on ink black. Each crystal rotates slowly. Layers scroll toward the viewer by a whole number of tile periods per loop. Exactly one crystal, in the sharp layer, is the red spark colour and crosses the centre of the frame near mid-loop.","prev":"009-dawn-over-snowfield","next":"012-sleigh-flight-plan","pal":{"night":"#0e0f14","paper":"#f5f5f2","a":"#8d99ae","b":"#d9dde4","c":"#2b2d42","spark":"#ef233c"}};</script>
+<script>
+// kit/player.js — shared player. tools/build.mjs inlines it into every p/NNN-slug.html.
+// The build sets window.__M (manifest entry + prev, next, pal) before this script runs.
+// A piece calls piece(def) once. See HANDOFF.md sections 4 and 12.
+(function () {
+  'use strict';
+  const M = window.__M;
+  const W = 1280, H = 720, FPS = 30, TAU = Math.PI * 2;
+  const frames = Math.round(M.dur * FPS);
+  const q = new URLSearchParams(location.search);
+  const frozen = q.has('t');
+
+  // ---- kit helpers ----
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const lerp = (a, b, x) => a + (b - a) * x;
+  const map = (x, a, b, c, d) => c + (d - c) * (x - a) / (b - a);
+  const smooth = (e0, e1, x) => { const u = clamp((x - e0) / (e1 - e0)); return u * u * (3 - 2 * u); };
+  const fract = x => x - Math.floor(x);
+  const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const hex2 = v => Math.round(clamp(v, 0, 255)).toString(16).padStart(2, '0');
+  const mix = (a, b, x) => { const p = rgb(a), r = rgb(b); return '#' + p.map((v, i) => hex2(lerp(v, r[i], x))).join(''); };
+  const alpha = (h, a) => { const [r, g, b] = rgb(h); return `rgba(${r},${g},${b},${a})`; };
+  const rng = seed => { let s = (seed >>> 0) || 1; return () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+  const hash = i => fract(Math.sin(i * 127.1 + 311.7) * 43758.5453123);
+  const h2 = (x, y) => hash(x * 157.31 + y * 113.97);
+  const noise = (x, y) => {
+    const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+    const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+    return lerp(lerp(h2(xi, yi), h2(xi + 1, yi), u), lerp(h2(xi, yi + 1), h2(xi + 1, yi + 1), u), v);
+  };
+  const ease = {
+    in: x => x * x * x,
+    out: x => 1 - Math.pow(1 - x, 3),
+    inOut: x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2,
+    back: x => { const c = 1.70158; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); },
+    bounce: x => { const n = 7.5625, d = 2.75; if (x < 1 / d) return n * x * x; if (x < 2 / d) return n * (x -= 1.5 / d) * x + 0.75; if (x < 2.5 / d) return n * (x -= 2.25 / d) * x + 0.9375; return n * (x -= 2.625 / d) * x + 0.984375; },
+    elastic: x => x <= 0 ? 0 : x >= 1 ? 1 : Math.pow(2, -10 * x) * Math.sin((x * 10 - 0.75) * TAU / 3) + 1,
+  };
+  const layer = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c.getContext('2d'); };
+
+  // ---- page ----
+  const css = document.createElement('style');
+  css.textContent = `html,body{margin:0;height:100%;background:#000;overflow:hidden}
+canvas{position:absolute;display:block}
+#ov{position:fixed;left:0;right:0;bottom:0;padding:14px 20px;font:15px system-ui,"Segoe UI",Arial,sans-serif;color:#eee;
+background:linear-gradient(transparent,rgba(0,0,0,.65));transition:opacity .6s;display:flex;gap:18px;align-items:flex-end}
+#ov b{font-size:18px;display:block}#ov span{flex:1}#ov a{color:#ddd;text-decoration:none}#ov a:hover{color:#fff}
+#err{position:fixed;inset:20px;color:#fff;background:#600;font:13px monospace;white-space:pre-wrap;padding:16px;overflow:auto}`;
+  document.head.appendChild(css);
+  const cv = document.createElement('canvas');
+  document.body.appendChild(cv);
+  let ov = null;
+  if (!frozen) {
+    ov = document.createElement('div');
+    ov.id = 'ov';
+    const esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+    ov.innerHTML = `<span><b>${esc(M.title)}</b>${esc(M.caption)}</span>` +
+      `<a href="${esc(M.prev)}.html">&larr; prev</a><a href="../../index.html">all</a><a href="${esc(M.next)}.html">next &rarr;</a>`;
+    document.body.appendChild(ov);
+  }
+  const showError = msg => { console.error(msg); const e = document.createElement('div'); e.id = 'err'; e.textContent = msg; document.body.appendChild(e); };
+
+  window.piece = function (def) {
+    const poster = def.poster != null ? def.poster : (M.kind === 'loop' ? 0.5 : 0.7) * M.dur;
+    window.__meta = { n: M.n, frames, dur: M.dur, poster, kind: M.kind, tech: M.tech };
+    let render;
+
+    if (M.tech === 'glsl') {
+      const gl = cv.getContext('webgl', { alpha: false, antialias: false, preserveDrawingBuffer: true });
+      if (!gl) return showError('WebGL is not available.');
+      const head = 'precision highp float;\nuniform float u_time;\nuniform float u_phase;\nuniform vec2 u_res;\nuniform vec3 u_pal[6];\n';
+      const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+      const vs = sh(gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}');
+      const fs = sh(gl.FRAGMENT_SHADER, head + def.frag);
+      if (!gl.getShaderParameter(fs, gl.COMPILE_STATUS)) {
+        const off = head.split('\n').length - 1;
+        const log = gl.getShaderInfoLog(fs).replace(/(\d+):(\d+)/g, (m, a, l) => `${a}:${l - off}`);
+        return showError(`Shader compile failed in ${String(M.n).padStart(3, '0')}-${M.slug} (line numbers are lines of frag):\n${log}`);
+      }
+      const pr = gl.createProgram();
+      gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.linkProgram(pr);
+      if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return showError('Shader link failed:\n' + gl.getProgramInfoLog(pr));
+      gl.useProgram(pr);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+      const U = n => gl.getUniformLocation(pr, n);
+      const pal = ['night', 'paper', 'a', 'b', 'c', 'spark'].flatMap(k => rgb(M.pal[k]).map(v => v / 255));
+      gl.uniform3fv(U('u_pal'), pal);
+      render = f => {
+        gl.viewport(0, 0, cv.width, cv.height);
+        gl.uniform1f(U('u_time'), f / FPS);
+        gl.uniform1f(U('u_phase'), f / frames);
+        gl.uniform2f(U('u_res'), cv.width, cv.height);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      };
+    } else {
+      const ctx = cv.getContext('2d', { alpha: false });
+      const k = { ctx, W, H, dur: M.dur, frames, pal: M.pal, mix, alpha, rng, hash, noise, ease, clamp, lerp, map, smooth, fract, TAU, layer };
+      const state = def.setup ? def.setup(k) : undefined;
+      render = f => {
+        ctx.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0);
+        ctx.save(); def.draw(k, f, f / FPS, state); ctx.restore();
+      };
+    }
+
+    // ---- letterbox: 16:9 in the window, backing store x devicePixelRatio (cap 2) ----
+    let cur = 0;
+    const fit = () => {
+      const vw = innerWidth, vh = innerHeight, s = Math.min(vw / W, vh / H);
+      const w = Math.round(W * s), h = Math.round(H * s), d = Math.min(devicePixelRatio || 1, 2);
+      Object.assign(cv.style, { width: w + 'px', height: h + 'px', left: ((vw - w) >> 1) + 'px', top: ((vh - h) >> 1) + 'px' });
+      cv.width = Math.round(w * d); cv.height = Math.round(h * d);
+      render(cur);
+    };
+    // Seek hook for tools/check.mjs: draws frame f and stops playback.
+    window.__show = f => { paused = true; cur = f; render(f); };
+    let paused = false;
+    addEventListener('resize', fit);
+    fit();
+
+    if (frozen) {
+      cur = Math.min(frames - 1, Math.max(0, Math.round(parseFloat(q.get('t')) * FPS) || 0));
+      paused = true; render(cur);
+      window.__ready = true;
+      return;
+    }
+
+    // ---- playback ----
+    let base = performance.now(), pauseAt = 0;
+    const toggle = () => { if (paused) { base += performance.now() - pauseAt; paused = false; } else { pauseAt = performance.now(); paused = true; } };
+    addEventListener('click', e => { if (!e.target.closest('a')) toggle(); });
+    addEventListener('keydown', e => { if (e.code === 'Space') { e.preventDefault(); toggle(); } });
+    let hideT = 0;
+    const wake = () => { ov.style.opacity = 1; clearTimeout(hideT); hideT = setTimeout(() => { ov.style.opacity = 0; }, 3000); };
+    addEventListener('pointermove', wake); wake();
+    const tick = now => {
+      if (!paused) {
+        const f = Math.floor((now - base) / 1000 * FPS) % frames;
+        if (f !== cur) { cur = f; render(f); }
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+})();
+
+</script>
+<script>
+// 010 Falling Through Flakes - glow-shader, palette silver, loop 15 s.
+// Five depth layers of six-fold snow crystals (signed-distance skeleton, angle folded into one
+// sector). Layer l has depth d = fract(phase + l/5): one full fly-through per loop, so every layer
+// zooms by a whole tile period and wraps while it is transparent (fade near d = 0 and d = 1).
+// Tile size grows as exp(d): far = small points, near = large. Blur grows with distance from the
+// focus plane d = 0.5, so the middle layer is sharp (depth-of-field look).
+// Each layer holds two tile grids (different scale) for density. Crystals turn by a sixth of a turn
+// per loop (or two sixths): the shape repeats every 60 degrees, so the loop is seamless.
+// The camera drifts sideways once per loop (parallax: far layers move less).
+// The red spark colour is on exactly one crystal: cell (0,0) of layer 0, grid 0. It is sharp at
+// mid-loop, when the camera offset is zero, so it crosses the centre of the frame then.
+piece({
+  poster: 7.5,
+  frag: `
+#define TAU 6.2831853
+float hash(float n) { return fract(sin(n * 127.1) * 43758.5453); }
+float hash2(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+
+float seg(vec2 p, vec2 a, vec2 b) {
+  vec2 pa = p - a, ba = b - a;
+  float h = clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0);
+  return length(pa - ba * h);
+}
+
+// Signed distance to a six-fold crystal with arm length 1.
+float flake(vec2 p, float rot, float sh) {
+  float r = length(p);
+  float a = atan(p.y, p.x) + rot;
+  a = mod(a + 0.5235988, 1.0471976) - 0.5235988;     // fold into one 60 degree sector
+  a = abs(a);                                          // mirror: 30 degree sector
+  vec2 q = r * vec2(cos(a), sin(a));
+  float k = 0.8 + 0.4 * sh;                            // branch length variation per crystal
+  vec2 dir = vec2(0.5, 0.866);                         // branches leave at 60 degrees
+  float d = seg(q, vec2(0.0), vec2(1.0, 0.0));
+  d = min(d, seg(q, vec2(0.34, 0.0), vec2(0.34, 0.0) + dir * 0.24 * k));
+  d = min(d, seg(q, vec2(0.56, 0.0), vec2(0.56, 0.0) + dir * 0.22 * k));
+  d = min(d, seg(q, vec2(0.78, 0.0), vec2(0.78, 0.0) + dir * 0.16 * k));
+  float w = 0.06;
+  d -= w;
+  return min(d, r - 0.15);                             // small solid core
+}
+
+vec3 flakeLayer(vec2 uv, float l, float d, vec2 cam) {
+  vec3 acc = vec3(0.0);
+  float T = 0.16 * exp(2.4849 * d);                    // tile size: 0.16 .. 1.9
+  float dof = abs(d - 0.5) * 2.0;                      // 0 at the focus plane
+  float bs = 0.0016 + 0.02 * dof * dof;                // blur in screen units
+  float fade = smoothstep(0.0, 0.18, d) * (1.0 - smoothstep(0.78, 1.0, d));
+  vec3 base = mix(u_pal[2] * 0.75, mix(u_pal[3], u_pal[1], 0.45), smoothstep(0.15, 0.5, d));
+  base = mix(base, u_pal[2] * 1.1, smoothstep(0.55, 1.0, d) * 0.7);
+  float amp = fade * mix(1.0, 0.45, smoothstep(0.5, 1.0, d));
+  float pres = mix(0.6, 0.3, smoothstep(0.2, 0.95, d));   // fewer, larger crystals near the camera
+  vec2 shift = cam * mix(0.5, 1.2, d);                 // parallax
+  for (int g = 0; g < 2; g++) {
+    float fg = float(g);
+    float Tg = T / (1.0 + 0.43 * fg);
+    vec2 q = (uv - shift) / Tg + 0.5 + vec2(1.7, 2.3) * l + vec2(5.3, 8.1) * fg;
+    vec2 cell = floor(q), f = fract(q) - 0.5;
+    float h = hash2(cell + l * 31.7 + fg * 57.3);
+    bool red = (l < 0.5 && g == 0 && abs(cell.x) + abs(cell.y) < 0.5);
+    if (h < pres * (1.0 - 0.3 * fg) || red) {
+      vec2 o = (vec2(hash(h * 17.0 + 1.0), hash(h * 29.0 + 2.0)) - 0.5) * 0.16;
+      float R = 0.26 + 0.07 * hash(h * 41.0);
+      float sh = hash(h * 53.0);
+      float sgn = hash(h * 61.0) < 0.5 ? -1.0 : 1.0;
+      float kk = 1.0 + floor(hash(h * 67.0) * 2.0);
+      if (red) { o = vec2(0.0); R = 0.31; sh = 0.5; sgn = 1.0; kk = 1.0; }
+      float rot = h * TAU + sgn * kk * 1.0471976 * u_phase;   // sixths of a turn: seamless
+      float bR = (bs / Tg) / R;
+      float dd = flake((f - o) / R, rot, sh);
+      vec2 af = abs(f);
+      float win = 1.0 - smoothstep(0.36, 0.5, max(af.x, af.y));   // keep blur and halo inside the tile
+      float cov = (1.0 - smoothstep(-bR, bR, dd)) * win;
+      float halo = exp(-max(dd, 0.0) / (0.25 + 1.5 * bR)) * win;
+      vec3 c = red ? u_pal[5] * 1.25 : base * (0.85 + 0.3 * h);
+      float sharp = 1.0 - 0.45 * dof;
+      acc += c * (cov * 0.95 + halo * 0.14) * sharp;
+    }
+  }
+  return acc * amp;
+}
+
+void main() {
+  vec2 uv = (gl_FragCoord.xy - 0.5 * u_res) / u_res.y;
+  float ph = u_phase;
+  vec2 cam = vec2(0.22 * sin(TAU * ph), 0.04 * sin(TAU * ph * 2.0));
+
+  // ground: ink black with a cool lift in the middle
+  vec3 col = u_pal[0] * 0.8 + u_pal[4] * 0.55 * exp(-dot(uv, uv) * 2.2);
+  col *= 1.0 - 0.3 * dot(uv * vec2(0.7, 1.0), uv);
+
+  vec3 L = vec3(0.0);
+  for (int i = 0; i < 5; i++) {
+    float l = float(i);
+    float d = fract(ph + l / 5.0);
+    L += flakeLayer(uv, l, d, cam);
+  }
+  col += vec3(1.0) - exp(-L * 0.95);
+  gl_FragColor = vec4(min(col, vec3(1.0)), 1.0);
+}
+`
+});
+
+</script>
+</body></html>
