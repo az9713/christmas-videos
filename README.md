@@ -3,7 +3,7 @@
 **Watch them live: <https://az9713.github.io/christmas-videos/>**
 
 Short animated stories for Christmas and New Year, for children of every background, or none.
-Code draws each picture. There are no video files: each story is a web page that plays in the browser.
+All the animation is made with code. You can watch the stories and short films in your browser.
 
 The plan is 100 stories. Each story has its own cast, a plot, a twist and a surprise, in one of 36 art styles.
 
@@ -14,6 +14,14 @@ The plan is 100 stories. Each story has its own cast, a plot, a twist and a surp
 | 001 | [The Snowman Who Wanted a Scarf](https://az9713.github.io/christmas-videos/p/001-snowman-scarf.html) | 60 s | 3d clay, with captions and music |
 
 1 of 100 stories is finished. Story 002, "The Lonely Traffic Light", has a design and is not built.
+
+## Short films
+
+| Film | Length | Story | Links |
+| --- | --- | --- | --- |
+| [Hearthlight](https://az9713.github.io/christmas-videos/pieces/902-hearthlight-a3/Hearthlight-A3.html) | 15 s | A hesitant kitten finds a warm spot beside a golden retriever on Christmas Eve. | [MP4](https://az9713.github.io/christmas-videos/pieces/902-hearthlight-a3/Story-902-A3.mp4) / [Blender scene and source](pieces/902-hearthlight-a3/) |
+
+The Hearthlight player starts muted. Use the speaker control to hear the original score or the arrow keys to step through the animation.
 
 ## Earlier short pieces
 
@@ -38,7 +46,7 @@ These 14 pieces are from the first version of the project. They have no sound an
 
 There is also a [test page for the 3d kit](https://az9713.github.io/christmas-videos/p/000-3d-test.html).
 
-## Controls
+## Story controls
 
 Click the picture to start the sound. Browsers block sound until the first click.
 
