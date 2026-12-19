@@ -1,0 +1,58 @@
+{
+  "stage": "animatic",
+  "sha256": "fb2d7faf8c7279b3be5533a7f9998240937692267f255956275cf4834e530855",
+  "cast": {
+    "Biscuit": {
+      "reference": "evidence/cast0.png",
+      "appearsAt": [
+        0,
+        5,
+        11,
+        12.8
+      ]
+    },
+    "Pip": {
+      "reference": "evidence/cast0.png",
+      "appearsAt": [
+        0,
+        5,
+        11,
+        12.8
+      ]
+    }
+  },
+  "shots": [
+    {
+      "from": 0,
+      "result": "pass",
+      "characters": {
+        "Biscuit": "Dark floppy ears frame the golden crown as the head lifts. The freckles and glossy nose follow the turn.",
+        "Pip": "The pink nose and peaked ears stay in profile. A narrow striped tail arches above the back."
+      }
+    },
+    {
+      "from": 5,
+      "result": "pass",
+      "characters": {
+        "Biscuit": "Nose and ears remain attached through the nuzzle. The lighter tip follows the large brush.",
+        "Pip": "The orange forehead markings rotate with the face. The tail changes from a high arch to a broad low curve."
+      }
+    },
+    {
+      "from": 11,
+      "result": "pass",
+      "characters": {
+        "Biscuit": "Only the edge of the muzzle, foreleg and cream toes are in view. The outside toe is deliberately staggered to receive the curl.",
+        "Pip": "The crop shows pink nose, whiskers and alternating bands ending in the same cream tip."
+      }
+    },
+    {
+      "from": 12.8,
+      "result": "pass",
+      "characters": {
+        "Biscuit": "The same forehead, dark nose, eyebrows and cream pads return after the insert.",
+        "Pip": "The stripes and inner ears turn upward with the gaze. The tip remains curled at the paw."
+      }
+    }
+  ]
+}

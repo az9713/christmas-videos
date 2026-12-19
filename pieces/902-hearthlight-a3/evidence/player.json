@@ -1,0 +1,19 @@
+{
+  "sha256": "2bd136175c5722ced7d16a979106b941a56fd03956df5ea5a0ca02df6a5d6b98",
+  "offline": true,
+  "size": [
+    1280,
+    720
+  ],
+  "duration": 15,
+  "mobileWidth": 390,
+  "tests": [
+    "embedded video",
+    "four shots",
+    "half speed",
+    "single frames",
+    "ending loop",
+    "chapter seek",
+    "mobile overflow"
+  ]
+}

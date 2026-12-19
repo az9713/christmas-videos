@@ -1,0 +1,13 @@
+{
+ "sha256": "fb2d7faf8c7279b3be5533a7f9998240937692267f255956275cf4834e530855",
+ "badSlideMeasured": 0.020000000000000004,
+ "badLengthMeasured": 0.010000000000000009,
+ "slideDetected": true,
+ "lengthDetected": true,
+ "pairedSamplesPerFoot": [
+  358,
+  365,
+  365,
+  363
+ ]
+}

@@ -1,0 +1,2 @@
+# Preserve the byte-level hashes in the review and source manifests.
+* -text

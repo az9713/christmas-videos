@@ -1,0 +1,872 @@
+{
+  "stage": "animatic",
+  "sha256": "fb2d7faf8c7279b3be5533a7f9998240937692267f255956275cf4834e530855",
+  "version": 1,
+  "frames": 450,
+  "fps": 30,
+  "files": {
+    "evidence/measurements.json": "dff7ec4d96006947476bddafb1cb63751522b3319b9944ec821438b150fa2450",
+    "evidence/sheet.jpg": "6c9cef626c605b1652eb9add215ef364e721075e9e92a38b3a3f77efea5324e1",
+    "evidence/frame115.png": "ee621bd2feacfd08f9811075eaf3e1d2a678cdaf0152c0ef5444472ad8ae0a18",
+    "evidence/overlap.json": "68ba59a8b2b9858ff92a3ed0035d0396654a444226431423570a3eabc27014ab",
+    "evidence/rig.json": "5ee17be8ad81545d0bff6665c2c8e1e3693d8ed9e357c7a4bebb0028862d152f",
+    "evidence/controls.json": "ec579d9f20d32b380b868b22ef621c6fd68f6038376792513f792a5ffd158e70",
+    "evidence/clearance.json": "671721223abd4e7c4a2854f7e9bbf06b44f0a2e5cd2b498bbcde0d9f8556566e",
+    "evidence/correction.json": "38ff23b911face363b6b03368acc64ffba5087f9db2dee5d4cfd043e26c2b90c",
+    "evidence/bake.json": "3856a48fcc333a167a84c8f2e7af1b8e54a78bfc67df9a9c27b8252bcde450f0",
+    "evidence/sources.json": "e6da2606affb479bfd2e20835cb0b2e9f380a8ebc32e497b9f388df1b2f539c8",
+    "evidence/step0.jpg": "a03b4fd86951dd8dc89d31872892446271f95f58150b0bc3ece6a4a441826634",
+    "evidence/step1.jpg": "d39d6b5481e1f8cd323c6751c1ceea226178e0695d47054a503b1ca646c9e839",
+    "evidence/step2.jpg": "cbe4a8a769e8165d76136412d2f3418d86c91aa27bb0abe7e64eb802a53906d5",
+    "evidence/cast0.png": "cdf0b110e5ce1a612a71043582d17d53babbdc90b21e77c3861c0b17c83b9814",
+    "evidence/frame267.png": "8041eb9aa75f9923735567053bf3505309d8d23b4589d4324b434ce6c7ba8971",
+    "evidence/step3.jpg": "b48b4bb84f4f75a1da542628cafa528a76cbd67823a88086d0639031df789077",
+    "evidence/step4.jpg": "ad34b28963d1f0fe22b1b93c750a92b5d0265eb23c5dd4e8a9b7362149552c85",
+    "evidence/step5.jpg": "23cef47d2a3e84bfeb3ebb9794c739e5eb3887df3c234dcc89189061e0ac5530",
+    "evidence/step6.jpg": "27630abf30fd2e0eff634657e798a6a69427d24d5f7c85bb5065b25c6a07f658",
+    "evidence/frame375.png": "b4ffdd8d4507e4f02bede8e1d981d71501792a3d29b0b290624f1ebe747ca2dc",
+    "evidence/step7.jpg": "53dc1e4eca38190faa72d1c12f6d35d1d625e3535219a89b09d20dd41b6ca296",
+    "evidence/frame409.png": "59a5946d0c4fb6c26dad959f3ee61561cef3a7eca949c51dae0e0ef8f89d2d8e",
+    "evidence/step8.jpg": "13a6d76c957ba243d566c1bb16f50303f0b0882e3a80a855b05db66b8da8b9eb",
+    "evidence/frame000.png": "844e550a5fa5f32bf16050767562ebbdd007bc7ba1fc19a5830a3d5695a06365",
+    "evidence/frame067.png": "25a86187063b313af2d09bc40fe5bca83f8171b1c806a9a33367ddf81d9f402d",
+    "evidence/frame149.png": "fadbb0078c27341d40670f77e43b189ffc75a5759d8c3fe50dceea6ecb394be7",
+    "evidence/frame150.png": "b1138461775797a5ee81a33f45103f63a6c9b4fe65620585fc73647a09eaaaba",
+    "evidence/frame165.png": "80903d155e1c1e2b9f921f3a449e7588088e8530b9908a5a3cd8a32e7a222a7d",
+    "evidence/frame206.png": "3945b1ff1e295e917cd86a8d634af3c5d6526d6890a48125086f75b08b25d33b",
+    "evidence/frame303.png": "1b9c9da6fa6d080d534213b3927d99390f21fcf4f2774d2192f0b55b307eda5e",
+    "evidence/frame329.png": "7266022fec2013cbce979336a925484e7997dc0439cac50730297f29fd94db39",
+    "evidence/frame330.png": "d4a150f6fa967eb0305786471452f5e0435915ddbadd363d7c4f7aa0553e8c14",
+    "evidence/frame340.png": "cf224416c1d4594d631f4cf2efb8732e5825fc51c6cb45a9fa10a15694eeb551",
+    "evidence/frame352.png": "ffa706bfd262ae57d29064b7d9df196d9ae8321e3cf339fb4e0d554ff3825472",
+    "evidence/frame363.png": "6010c3c930bf22012f4ac4f952622c4a270abeb21477657ef63c572bf8bb96cc",
+    "evidence/frame383.png": "8879c3540b958eb784cd740e7478af1d3205e7a3767c367a6d3d202fa9c2d98b",
+    "evidence/frame384.png": "eea090dcf487ac4f5728ea4751bdf08a1a0539b9b0374e67816a0f09aec6f973",
+    "evidence/frame392.png": "31cad9c43ba65e097f7847214196533f3be03b273f829bbd167fa4cbb026fed6",
+    "evidence/frame449.png": "f4c6df3219836771b481cf2aa946f96d7bb2245cdca6c4f7929b905df1b44a16",
+    "evidence/cuts.png": "a95b9f618e76bb5c35871acbac439268202199407a765ef8072de5ea2be4d831",
+    "evidence/toe.png": "1a2702b0a3b6b68cd16e4d1ce9cfefca07478cac374a35761ed6b9a89f925fa7",
+    "evidence/joins.png": "056798d3cf51ea8b799ec9250dbf0d96394f327cdef0def653836b3356e268b5",
+    "evidence/faces.png": "585aa2cd9de6993a27c82701a7a27913c0b19560430c452bc154b1554922abc2",
+    "evidence/probe.json": "94eeb95e5c198456651232599d4867851e8ffafda053c16c30455eaccf7d9503",
+    "evidence/sound.json": "16a0f7692c3fffab2aeb7b612be5f8108ffd481a1cd45e8d331b208384d9ecfe",
+    "evidence/playback.json": "d419914d4ee8a60a1419fa4f1598b9efee312a9f8f080c6cba91a967344064ff",
+    "evidence/end0.png": "96556939e1f61fb8a82382dd7170d7d67e5f2e7cf2306194f726dd0e32e37fa8",
+    "evidence/end1.png": "96556939e1f61fb8a82382dd7170d7d67e5f2e7cf2306194f726dd0e32e37fa8",
+    "evidence/player.json": "4ec14631bcb34c3d0f190cdf59345731ae397601d8227a01e30788f2b0dce711",
+    "evidence/player.jpg": "7a2d84e81eb0ebbf1038e1dd0c59de181d2935c95df764d1b9e2b895a9f6a195"
+  },
+  "measurements": "evidence/measurements.json",
+  "references": {
+    "Biscuit": "evidence/cast0.png",
+    "Pip": "evidence/cast0.png"
+  },
+  "technical": {
+    "picture": {
+      "note": "The warm coat retains its tone through the four angles. A local crease appears on the tight right bend in the tail insert. Slight high frequency speckle remains around the nap.",
+      "files": [
+        "evidence/sheet.jpg",
+        "evidence/frame000.png",
+        "evidence/frame067.png",
+        "evidence/frame115.png",
+        "evidence/frame149.png",
+        "evidence/frame150.png",
+        "evidence/frame165.png",
+        "evidence/frame206.png",
+        "evidence/frame267.png",
+        "evidence/frame303.png",
+        "evidence/frame329.png",
+        "evidence/frame330.png",
+        "evidence/frame340.png",
+        "evidence/frame352.png",
+        "evidence/frame363.png",
+        "evidence/frame375.png",
+        "evidence/frame383.png",
+        "evidence/frame384.png",
+        "evidence/frame392.png",
+        "evidence/frame409.png",
+        "evidence/frame449.png",
+        "evidence/cuts.png",
+        "evidence/toe.png",
+        "evidence/joins.png",
+        "evidence/faces.png",
+        "evidence/probe.json"
+      ],
+      "status": "pass"
+    },
+    "silentStory": {
+      "note": "Pip reaches short. The waiting tip stays visible while the toe comes to it. The look up returns attention to the two faces.",
+      "files": [
+        "evidence/sheet.jpg",
+        "evidence/step0.jpg",
+        "evidence/step1.jpg",
+        "evidence/step2.jpg",
+        "evidence/step3.jpg",
+        "evidence/step4.jpg",
+        "evidence/step5.jpg",
+        "evidence/step6.jpg",
+        "evidence/step7.jpg",
+        "evidence/step8.jpg"
+      ],
+      "status": "pass"
+    },
+    "captionsSound": {
+      "note": "No dialogue or text. Stereo piano pauses under the reaching paw. A bell follows the curl. Decoded sample peak -3.35 dBFS.",
+      "files": [
+        "evidence/sheet.jpg",
+        "evidence/sound.json",
+        "evidence/playback.json"
+      ],
+      "status": "pass"
+    },
+    "browser": {
+      "note": "Both local Chrome passes reached 15 seconds. Dropped frames for muted and sound runs were [0, 0]. The embedded page was separately tested offline.",
+      "files": [
+        "evidence/sheet.jpg",
+        "evidence/playback.json",
+        "evidence/end0.png",
+        "evidence/end1.png",
+        "evidence/player.json",
+        "evidence/player.jpg"
+      ],
+      "status": "pass"
+    }
+  },
+  "shots": [
+    {
+      "first": 0,
+      "end": 150,
+      "visual": "evidence/frame115.png",
+      "checks": {
+        "anatomy": {
+          "note": "Visible ears, muzzles and supporting paws follow the pose. The 48 body connections, four ear pivots and both tail roots retain a common interior region.",
+          "files": [
+            "evidence/sheet.jpg",
+            "evidence/frame115.png",
+            "evidence/overlap.json",
+            "evidence/rig.json"
+          ],
+          "status": "pass",
+          "tests": [
+            "limb",
+            "neck",
+            "kitneck",
+            "join"
+          ]
+        },
+        "bodyMechanics": {
+          "note": "The forefeet and hind feet advance at offset phases. Planted samples stay fixed in world space as the head dips.",
+          "files": [
+            "evidence/sheet.jpg",
+            "evidence/frame115.png",
+            "evidence/rig.json",
+            "evidence/controls.json"
+          ],
+          "status": "pass",
+          "tests": [
+            "slide",
+            "sole"
+          ]
+        },
+        "physics": {
+          "note": "Foot plants alternate during the approach. The upright tail follows the hips and stays clear of the floor.",
+          "files": [
+            "evidence/sheet.jpg",
+            "evidence/frame115.png",
+            "evidence/rig.json",
+            "evidence/clearance.json",
+            "evidence/correction.json"
+          ],
+          "status": "pass",
+          "tests": [
+            "catLen",
+            "dogLen",
+            "gap",
+            "wait",
+            "meet",
+            "hold",
+            "separate",
+            "floor"
+          ]
+        },
+        "environment": {
+          "note": "The dog root and rug stay fixed. The hearth light varies within its programmed range. The trees remain fixed behind the action.",
+          "files": [
+            "evidence/sheet.jpg",
+            "evidence/frame115.png",
+            "evidence/rig.json"
+          ],
+          "status": "pass",
+          "tests": [
+            "rug",
+            "root",
+            "fire"
+          ]
+        },
+        "continuity": {
+          "note": "The slow lens change keeps both characters in view. The first cut brings the touching noses closer.",
+          "files": [
+            "evidence/sheet.jpg",
+            "evidence/frame115.png",
+            "evidence/bake.json",
+            "evidence/sources.json",
+            "evidence/step0.jpg",
+            "evidence/step1.jpg",
+            "evidence/step2.jpg"
+          ],
+          "status": "pass",
+          "tests": [
+            "step",
+            "bake",
+            "loss",
+            "delta"
+          ]
+        },
+        "characterConsistency": {
+          "note": "Dark floppy ears frame the golden crown as the head lifts. The freckles and glossy nose follow the turn. The pink nose and peaked ears stay in profile. A narrow striped tail arches above the back.",
+          "files": [
+            "evidence/sheet.jpg",
+            "evidence/frame115.png",
+            "evidence/cast0.png"
+          ],
+          "status": "pass",
+          "tests": [
+            "eyes",
+            "black"
+          ]
+        }
+      },
+      "bodies": {
+        "Biscuit": {
+          "headTorso": {
+            "note": "The crown connects through the nape and chest to the ribcage. Both floppy ear roots stay inside the skull.",
+            "files": [
+              "evidence/sheet.jpg",
+              "evidence/frame115.png",
+              "evidence/overlap.json",
+              "evidence/rig.json"
+            ],
+            "status": "pass"
+          },
+          "limbs": {
+            "note": "The two arms connect to the chest and to the front paws. The near hock joins the hind foot. The far hind leg stays concealed.",
+            "files": [
+              "evidence/sheet.jpg",
+              "evidence/frame115.png",
+              "evidence/overlap.json",
+              "evidence/rig.json"
+            ],
+            "status": "pass"
+          },
+          "grip": {
+            "note": "Paws rest apart without holding a prop.",
+            "files": [
+              "evidence/sheet.jpg",
+              "evidence/frame115.png"
+            ],
+            "status": "pass"
+          },
+          "support": {
+            "note": "The fixed torso, tucked haunch and forelegs support the resting pose. The moving forepaw travels on the rug plane.",
+            "files": [
+              "evidence/sheet.jpg",
+              "evidence/frame115.png",
+              "evidence/rig.json"
+            ],
+            "status": "pass"
+          }
+        },
+        "Pip": {
+          "headTorso": {
+            "note": "The cheek volume overlaps the ruff through the turn. The ear pivots remain inside the skull.",
+            "files": [
+              "evidence/sheet.jpg",
+              "evidence/frame115.png",
+              "evidence/overlap.json",
+              "evidence/rig.json"
+            ],
+            "status": "pass"
+          },
+          "limbs": {
+            "note": "The far limbs are partly occluded. The eight upper and lower segments retain length and connect to four paws.",
+            "files": [
+              "evidence/sheet.jpg",
+              "evidence/frame115.png",
+              "evidence/overlap.json",
+              "evidence/rig.json"
+            ],
+            "status": "pass"
+          },
+          "grip": {
+            "note": "No object is held. The paws provide support rather than gripping.",
+            "files": [
+              "evidence/sheet.jpg",
+              "evidence/frame115.png"
+            ],
+            "status": "pass"
+          },
+          "support": {
+            "note": "The forefeet and hind feet advance at offset phases. Planted samples stay fixed in world space as the head dips.",
+            "files": [
+              "evidence/sheet.jpg",
+              "evidence/frame115.png",
+              "evidence/rig.json"
+            ],
+            "status": "pass"
+          }
+        }
+      }
+    },
+    {
+      "first": 150,
+      "end": 330,
+      "visual": "evidence/frame267.png",
+      "checks": {
+        "anatomy": {
+          "note": "Visible ears, muzzles and supporting paws follow the pose. The 48 body connections, four ear pivots and both tail roots retain a common interior region.",
+          "files": [
+            "evidence/sheet.jpg",
+            "evidence/frame267.png",
+            "evidence/overlap.json",
+            "evidence/rig.json"
+          ],
+          "status": "pass",
+          "tests": [
+            "limb",
+            "neck",
+            "kitneck",
+            "join"
+          ]
+        },
+        "bodyMechanics": {
+          "note": "The kitten takes short steps into the turn and the paws hold as the legs fold. The dog sets one forepaw a little farther back.",
+          "files": [
+            "evidence/sheet.jpg",
+            "evidence/frame267.png",
+            "evidence/rig.json",
+            "evidence/controls.json"
+          ],
+          "status": "pass",
+          "tests": [
+            "slide",
+            "sole"
+          ]
+        },
+        "physics": {
+          "note": "The arc of the brush opens slightly during the turn. The updated mesh ring test keeps the two tails apart through the entire sweep.",
+          "files": [
+            "evidence/sheet.jpg",
+            "evidence/frame267.png",
+            "evidence/rig.json",
+            "evidence/clearance.json",
+            "evidence/correction.json"
+          ],
+          "status": "pass",
+          "tests": [
+            "catLen",
+            "dogLen",
+            "gap",
+            "wait",
+            "meet",
+            "hold",
+            "separate",
+            "floor"
+          ]
+        },
+        "environment": {
+          "note": "The dog root and rug stay fixed. The hearth light varies within its programmed range. The trees remain fixed behind the action.",
+          "files": [
+            "evidence/sheet.jpg",
+            "evidence/frame267.png",
+            "evidence/rig.json"
+          ],
+          "status": "pass",
+          "tests": [
+            "rug",
+            "root",
+            "fire"
+          ]
+        },
+        "continuity": {
+          "note": "Matching screen direction after the cut. The two render joins were compared against duplicate boundary renders at Blender 254 and 326.",
+          "files": [
+            "evidence/sheet.jpg",
+            "evidence/frame267.png",
+            "evidence/bake.json",
+            "evidence/sources.json",
+            "evidence/step3.jpg",
+            "evidence/step4.jpg",
+            "evidence/step5.jpg",
+            "evidence/step6.jpg"
+          ],
+          "status": "pass",
+          "tests": [
+            "step",
+            "bake",
+            "loss",
+            "delta"
+          ]
+        },
+        "characterConsistency": {
+          "note": "Nose and ears remain attached through the nuzzle. The lighter tip follows the large brush. The orange forehead markings rotate with the face. The tail changes from a high arch to a broad low curve.",
+          "files": [
+            "evidence/sheet.jpg",
+            "evidence/frame267.png",
+            "evidence/cast0.png"
+          ],
+          "status": "pass",
+          "tests": [
+            "eyes",
+            "black"
+          ]
+        }
+      },
+      "bodies": {
+        "Biscuit": {
+          "headTorso": {
+            "note": "The crown connects through the nape and chest to the ribcage. Both floppy ear roots stay inside the skull.",
+            "files": [
+              "evidence/sheet.jpg",
+              "evidence/frame267.png",
+              "evidence/overlap.json",
+              "evidence/rig.json"
+            ],
+            "status": "pass"
+          },
+          "limbs": {
+            "note": "The two arms connect to the chest and to the front paws. The near hock joins the hind foot. The far hind leg stays concealed.",
+            "files": [
+              "evidence/sheet.jpg",
+              "evidence/frame267.png",
+              "evidence/overlap.json",
+              "evidence/rig.json"
+            ],
+            "status": "pass"
+          },
+          "grip": {
+            "note": "The forepaw draws back before the shot changes. No grasp occurs.",
+            "files": [
+              "evidence/sheet.jpg",
+              "evidence/frame267.png"
+            ],
+            "status": "pass"
+          },
+          "support": {
+            "note": "The fixed torso, tucked haunch and forelegs support the resting pose. The moving forepaw travels on the rug plane.",
+            "files": [
+              "evidence/sheet.jpg",
+              "evidence/frame267.png",
+              "evidence/rig.json"
+            ],
+            "status": "pass"
+          }
+        },
+        "Pip": {
+          "headTorso": {
+            "note": "The cheek volume overlaps the ruff through the turn. The ear pivots remain inside the skull.",
+            "files": [
+              "evidence/sheet.jpg",
+              "evidence/frame267.png",
+              "evidence/overlap.json",
+              "evidence/rig.json"
+            ],
+            "status": "pass"
+          },
+          "limbs": {
+            "note": "The far limbs are partly occluded. The eight upper and lower segments retain length and connect to four paws.",
+            "files": [
+              "evidence/sheet.jpg",
+              "evidence/frame267.png",
+              "evidence/overlap.json",
+              "evidence/rig.json"
+            ],
+            "status": "pass"
+          },
+          "grip": {
+            "note": "No object is held. The paws provide support rather than gripping.",
+            "files": [
+              "evidence/sheet.jpg",
+              "evidence/frame267.png"
+            ],
+            "status": "pass"
+          },
+          "support": {
+            "note": "The kitten takes short steps into the turn and the paws hold as the legs fold. The dog sets one forepaw a little farther back.",
+            "files": [
+              "evidence/sheet.jpg",
+              "evidence/frame267.png",
+              "evidence/rig.json"
+            ],
+            "status": "pass"
+          }
+        }
+      }
+    },
+    {
+      "first": 330,
+      "end": 384,
+      "visual": "evidence/frame375.png",
+      "checks": {
+        "anatomy": {
+          "note": "The insert crops the trunk and most limbs. Hidden joints were assessed from the reopened rig. The 48 body connections, four ear pivots and both tail roots retain a common interior region.",
+          "files": [
+            "evidence/sheet.jpg",
+            "evidence/frame375.png",
+            "evidence/overlap.json",
+            "evidence/rig.json"
+          ],
+          "status": "pass",
+          "tests": [
+            "limb",
+            "neck",
+            "kitneck",
+            "join"
+          ]
+        },
+        "bodyMechanics": {
+          "note": "Both cat feet and the body hold while the dog slides one paw 0.221 units along the rug, keeping the arm connected.",
+          "files": [
+            "evidence/sheet.jpg",
+            "evidence/frame375.png",
+            "evidence/rig.json",
+            "evidence/controls.json"
+          ],
+          "status": "pass",
+          "tests": [
+            "slide",
+            "sole"
+          ]
+        },
+        "physics": {
+          "note": "The striped tip is still through Blender frame 353. The toe meets it before the curl. There is brief surface compression as the tip rolls over.",
+          "files": [
+            "evidence/sheet.jpg",
+            "evidence/frame375.png",
+            "evidence/rig.json",
+            "evidence/clearance.json",
+            "evidence/correction.json"
+          ],
+          "status": "pass",
+          "tests": [
+            "catLen",
+            "dogLen",
+            "gap",
+            "wait",
+            "meet",
+            "hold",
+            "separate",
+            "floor"
+          ]
+        },
+        "environment": {
+          "note": "The dog root and rug stay fixed. The hearth light varies within its programmed range. The fire is outside the close crop.",
+          "files": [
+            "evidence/sheet.jpg",
+            "evidence/frame375.png",
+            "evidence/rig.json"
+          ],
+          "status": "pass",
+          "tests": [
+            "rug",
+            "root",
+            "fire"
+          ]
+        },
+        "continuity": {
+          "note": "The new scale isolates the same extended tip and then holds the paw steady during the wrap.",
+          "files": [
+            "evidence/sheet.jpg",
+            "evidence/frame375.png",
+            "evidence/bake.json",
+            "evidence/sources.json",
+            "evidence/step6.jpg",
+            "evidence/step7.jpg"
+          ],
+          "status": "pass",
+          "tests": [
+            "step",
+            "bake",
+            "loss",
+            "delta"
+          ]
+        },
+        "characterConsistency": {
+          "note": "Only the edge of the muzzle, foreleg and cream toes are in view. The outside toe is deliberately staggered to receive the curl. The crop shows pink nose, whiskers and alternating bands ending in the same cream tip.",
+          "files": [
+            "evidence/sheet.jpg",
+            "evidence/frame375.png",
+            "evidence/cast0.png"
+          ],
+          "status": "pass",
+          "tests": [
+            "eyes",
+            "black"
+          ]
+        }
+      },
+      "bodies": {
+        "Biscuit": {
+          "headTorso": {
+            "note": "The insert hides the main body. Evaluated rig evidence covers the hidden regions. The crown connects through the nape and chest to the ribcage. Both floppy ear roots stay inside the skull.",
+            "files": [
+              "evidence/sheet.jpg",
+              "evidence/frame375.png",
+              "evidence/overlap.json",
+              "evidence/rig.json"
+            ],
+            "status": "pass"
+          },
+          "limbs": {
+            "note": "The insert hides the main body. Evaluated rig evidence covers the hidden regions. The two arms connect to the chest and to the front paws. The near hock joins the hind foot. The far hind leg stays concealed.",
+            "files": [
+              "evidence/sheet.jpg",
+              "evidence/frame375.png",
+              "evidence/overlap.json",
+              "evidence/rig.json"
+            ],
+            "status": "pass"
+          },
+          "grip": {
+            "note": "The outside digit receives the tail. The rest of the paw stays open.",
+            "files": [
+              "evidence/sheet.jpg",
+              "evidence/frame375.png"
+            ],
+            "status": "pass"
+          },
+          "support": {
+            "note": "The insert hides the main body. Evaluated rig evidence covers the hidden regions. The fixed torso, tucked haunch and forelegs support the resting pose. The moving forepaw travels on the rug plane.",
+            "files": [
+              "evidence/sheet.jpg",
+              "evidence/frame375.png",
+              "evidence/rig.json"
+            ],
+            "status": "pass"
+          }
+        },
+        "Pip": {
+          "headTorso": {
+            "note": "The insert hides the main body. Evaluated rig evidence covers the hidden regions. The cheek volume overlaps the ruff through the turn. The ear pivots remain inside the skull.",
+            "files": [
+              "evidence/sheet.jpg",
+              "evidence/frame375.png",
+              "evidence/overlap.json",
+              "evidence/rig.json"
+            ],
+            "status": "pass"
+          },
+          "limbs": {
+            "note": "The insert hides the main body. Evaluated rig evidence covers the hidden regions. The far limbs are partly occluded. The eight upper and lower segments retain length and connect to four paws.",
+            "files": [
+              "evidence/sheet.jpg",
+              "evidence/frame375.png",
+              "evidence/overlap.json",
+              "evidence/rig.json"
+            ],
+            "status": "pass"
+          },
+          "grip": {
+            "note": "No object is held. The tail makes the curl while the paws stay planted.",
+            "files": [
+              "evidence/sheet.jpg",
+              "evidence/frame375.png"
+            ],
+            "status": "pass"
+          },
+          "support": {
+            "note": "The insert hides the main body. Evaluated rig evidence covers the hidden regions. Both cat feet and the body hold while the dog slides one paw 0.221 units along the rug, keeping the arm connected.",
+            "files": [
+              "evidence/sheet.jpg",
+              "evidence/frame375.png",
+              "evidence/rig.json"
+            ],
+            "status": "pass"
+          }
+        }
+      }
+    },
+    {
+      "first": 384,
+      "end": 450,
+      "visual": "evidence/frame409.png",
+      "checks": {
+        "anatomy": {
+          "note": "Visible ears, muzzles and supporting paws follow the pose. The 48 body connections, four ear pivots and both tail roots retain a common interior region.",
+          "files": [
+            "evidence/sheet.jpg",
+            "evidence/frame409.png",
+            "evidence/overlap.json",
+            "evidence/rig.json"
+          ],
+          "status": "pass",
+          "tests": [
+            "limb",
+            "neck",
+            "kitneck",
+            "join"
+          ]
+        },
+        "bodyMechanics": {
+          "note": "The bodies remain supported on the rug while both heads settle. No step follows the glance.",
+          "files": [
+            "evidence/sheet.jpg",
+            "evidence/frame409.png",
+            "evidence/rig.json",
+            "evidence/controls.json"
+          ],
+          "status": "pass",
+          "tests": [
+            "slide",
+            "sole"
+          ]
+        },
+        "physics": {
+          "note": "The curl stays over the outside toe with absolute sampled radial clearance under 0.002 scene units.",
+          "files": [
+            "evidence/sheet.jpg",
+            "evidence/frame409.png",
+            "evidence/rig.json",
+            "evidence/clearance.json",
+            "evidence/correction.json"
+          ],
+          "status": "pass",
+          "tests": [
+            "catLen",
+            "dogLen",
+            "gap",
+            "wait",
+            "meet",
+            "hold",
+            "separate",
+            "floor"
+          ]
+        },
+        "environment": {
+          "note": "The dog root and rug stay fixed. The hearth light varies within its programmed range. The fire is outside the close crop.",
+          "files": [
+            "evidence/sheet.jpg",
+            "evidence/frame409.png",
+            "evidence/rig.json"
+          ],
+          "status": "pass",
+          "tests": [
+            "rug",
+            "root",
+            "fire"
+          ]
+        },
+        "continuity": {
+          "note": "The wider reaction restores the faces with the tail in place. Framing tightens slightly during the hold.",
+          "files": [
+            "evidence/sheet.jpg",
+            "evidence/frame409.png",
+            "evidence/bake.json",
+            "evidence/sources.json",
+            "evidence/step7.jpg",
+            "evidence/step8.jpg"
+          ],
+          "status": "pass",
+          "tests": [
+            "step",
+            "bake",
+            "loss",
+            "delta"
+          ]
+        },
+        "characterConsistency": {
+          "note": "The same forehead, dark nose, eyebrows and cream pads return after the insert. The stripes and inner ears turn upward with the gaze. The tip remains curled at the paw.",
+          "files": [
+            "evidence/sheet.jpg",
+            "evidence/frame409.png",
+            "evidence/cast0.png"
+          ],
+          "status": "pass",
+          "tests": [
+            "eyes",
+            "black"
+          ]
+        }
+      },
+      "bodies": {
+        "Biscuit": {
+          "headTorso": {
+            "note": "The crown connects through the nape and chest to the ribcage. Both floppy ear roots stay inside the skull.",
+            "files": [
+              "evidence/sheet.jpg",
+              "evidence/frame409.png",
+              "evidence/overlap.json",
+              "evidence/rig.json"
+            ],
+            "status": "pass"
+          },
+          "limbs": {
+            "note": "The two arms connect to the chest and to the front paws. The near hock joins the hind foot. The far hind leg stays concealed.",
+            "files": [
+              "evidence/sheet.jpg",
+              "evidence/frame409.png",
+              "evidence/overlap.json",
+              "evidence/rig.json"
+            ],
+            "status": "pass"
+          },
+          "grip": {
+            "note": "The paw remains open while the tail rests around one toe.",
+            "files": [
+              "evidence/sheet.jpg",
+              "evidence/frame409.png"
+            ],
+            "status": "pass"
+          },
+          "support": {
+            "note": "The fixed torso, tucked haunch and forelegs support the resting pose. The moving forepaw travels on the rug plane.",
+            "files": [
+              "evidence/sheet.jpg",
+              "evidence/frame409.png",
+              "evidence/rig.json"
+            ],
+            "status": "pass"
+          }
+        },
+        "Pip": {
+          "headTorso": {
+            "note": "The cheek volume overlaps the ruff through the turn. The ear pivots remain inside the skull.",
+            "files": [
+              "evidence/sheet.jpg",
+              "evidence/frame409.png",
+              "evidence/overlap.json",
+              "evidence/rig.json"
+            ],
+            "status": "pass"
+          },
+          "limbs": {
+            "note": "The far limbs are partly occluded. The eight upper and lower segments retain length and connect to four paws.",
+            "files": [
+              "evidence/sheet.jpg",
+              "evidence/frame409.png",
+              "evidence/overlap.json",
+              "evidence/rig.json"
+            ],
+            "status": "pass"
+          },
+          "grip": {
+            "note": "No object is held. The tail makes the curl while the paws stay planted.",
+            "files": [
+              "evidence/sheet.jpg",
+              "evidence/frame409.png"
+            ],
+            "status": "pass"
+          },
+          "support": {
+            "note": "The bodies remain supported on the rug while both heads settle. No step follows the glance.",
+            "files": [
+              "evidence/sheet.jpg",
+              "evidence/frame409.png",
+              "evidence/rig.json"
+            ],
+            "status": "pass"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "stage": "animatic",
+  "sha256": "fb2d7faf8c7279b3be5533a7f9998240937692267f255956275cf4834e530855",
+  "duration": 15,
+  "watchedMuted": true,
+  "checkedFrameByFrame": true,
+  "shots": [
+    {
+      "from": 0,
+      "to": 5,
+      "result": "pass",
+      "action": "Pip hesitates on the rug. Biscuit opens his eyes and lifts his muzzle as she comes closer.",
+      "anatomy": "Visible ears, muzzles and supporting paws follow the pose. The 48 body connections, four ear pivots and both tail roots retain a common interior region.",
+      "physics": "Foot plants alternate during the approach. The upright tail follows the hips and stays clear of the floor.",
+      "check": "Decoded frames 0 to 149 in ordered sheets, native detail around transitions, silent and audio Chrome playback logs and channel checks. Maker review with automated playback."
+    },
+    {
+      "from": 5,
+      "to": 11,
+      "result": "pass",
+      "action": "Their noses meet. Pip tucks herself in and Biscuit sweeps his brush around her. The striped tip stops short of his paw.",
+      "anatomy": "Visible ears, muzzles and supporting paws follow the pose. The 48 body connections, four ear pivots and both tail roots retain a common interior region.",
+      "physics": "The arc of the brush opens slightly during the turn. The updated mesh ring test keeps the two tails apart through the entire sweep.",
+      "check": "Decoded frames 150 to 329 in ordered sheets, native detail around transitions, silent and audio Chrome playback logs and channel checks. Maker review with automated playback."
+    },
+    {
+      "from": 11,
+      "to": 12.8,
+      "result": "pass",
+      "action": "The toe slides to the waiting tip. The tail then rolls over the toe and down the other side.",
+      "anatomy": "The insert crops the trunk and most limbs. Hidden joints were assessed from the reopened rig. The 48 body connections, four ear pivots and both tail roots retain a common interior region.",
+      "physics": "The striped tip is still through Blender frame 353. The toe meets it before the curl. There is brief surface compression as the tip rolls over.",
+      "check": "Decoded frames 330 to 383 in ordered sheets, native detail around transitions, silent and audio Chrome playback logs and channel checks. Maker review with automated playback."
+    },
+    {
+      "from": 12.8,
+      "to": 15,
+      "result": "pass",
+      "action": "Pip turns up toward Biscuit. He bends down, their eyes close and the curl holds.",
+      "anatomy": "Visible ears, muzzles and supporting paws follow the pose. The 48 body connections, four ear pivots and both tail roots retain a common interior region.",
+      "physics": "The curl stays over the outside toe with absolute sampled radial clearance under 0.002 scene units.",
+      "check": "Decoded frames 384 to 449 in ordered sheets, native detail around transitions, silent and audio Chrome playback logs and channel checks. Maker review with automated playback."
+    }
+  ]
+}
