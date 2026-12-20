@@ -7,6 +7,20 @@ All the animation is made with code. You can watch the stories and short films i
 
 The plan is 100 stories. Each story has its own cast, a plot, a twist and a surprise, in one of 36 art styles.
 
+## Gallery standard for new films
+
+Every new film card has three actions in this order.
+
+1. **Watch** opens the film. An optional video plays in the gallery, with the standalone player as a fallback.
+2. **Making Of** opens a film-specific illustrated guide. Show how a scene evolved using keyframes, production evidence and plain-language explanations.
+3. **Source** opens the film’s own code on GitHub.
+
+For a standalone film, copy the Hearthlight entry in the `films` JSON block in `index.html`. Give it a unique slug and replace the metadata and paths. Use repository-relative paths for `poster`, `watch`, `makingOf`, the `source` directory and optional `video`. Omit `credit` if unused.
+
+For a new numbered story, set `makingOf` in `manifest.json`. The gallery derives Watch and Source from the story number and slug. The original Snowman and legacy cards keep their existing layouts.
+
+Run `node tools/check-films.mjs` before publishing. The build also checks the targets before updating the gallery list. Include all linked files in the commit and test the three actions on desktop and mobile.
+
 ## Stories
 
 | No. | Story | Length | Style |

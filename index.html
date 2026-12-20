@@ -36,10 +36,10 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
 .film-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .film-actions a { flex: 1 0 auto; display: grid; place-items: center; min-height: 44px; padding: 0 6px; border-radius: 8px; color: inherit; background: var(--bg); border: 1px solid #43516b; font-size: .85rem; font-weight: 600; text-decoration: none; }
 .film-actions a:hover { border-color: var(--accent); }
-.film-actions #watch-hearthlight { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+.film-actions .watch { background: var(--accent); color: var(--bg); border-color: var(--accent); }
 /* Extend Watch over the poster and body, keeping the other links independent. */
-#watch-hearthlight::after { content: ""; position: absolute; inset: 0; }
-.film-actions a:not(#watch-hearthlight) { position: relative; }
+.watch::after { content: ""; position: absolute; inset: 0; }
+.film-actions a:not(.watch) { position: relative; }
 dialog { width: min(960px, 94vw); max-width: 94vw; background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 14px; padding: 0; }
 dialog::backdrop { background: #050811dc; }
 dialog header { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; }
@@ -72,31 +72,33 @@ footer a { color: var(--accent); }
 <p class="matches" id="matches" aria-live="polite"></p>
 <p class="status" id="status">Loading animations...</p>
 <div class="grid" id="grid">
-  <article class="card film" id="hearthlight" aria-labelledby="hearthlight-title">
-    <div class="film-cover">
-      <img class="poster" src="posters/hearthlight.jpg" width="640" height="360" alt="Pip the kitten and Biscuit the golden retriever lean nose to nose by the fire.">
-      <span class="play" aria-hidden="true"></span>
-    </div>
-    <div class="body">
-      <span class="num">Short film</span>
-      <h2 class="title" id="hearthlight-title">Hearthlight</h2>
-      <p class="caption">Pip wants a spot by the fire. Will Biscuit make room?</p>
-      <div class="tags"><span class="tag">Blender</span><span class="tag">15 s</span><span class="tag">Original score</span></div>
-      <div class="film-actions">
-        <a id="watch-hearthlight" href="pieces/902-hearthlight-a3/Hearthlight-A3.html" aria-haspopup="dialog">Watch</a>
-        <a href="pieces/902-hearthlight-a3/Hearthlight-Making-Of.html">Making Of</a>
-        <a href="https://github.com/az9713/christmas-videos/tree/main/pieces/902-hearthlight-a3">Source</a>
-      </div>
-    </div>
-  </article>
 </div>
+<script type="application/json" id="films">
+[
+  {
+    "slug": "hearthlight",
+    "title": "Hearthlight",
+    "subject": "animals",
+    "style": "Blender",
+    "dur": 15,
+    "credit": "Original score",
+    "caption": "Pip wants a spot by the fire. Will Biscuit make room?",
+    "alt": "Pip the kitten and Biscuit the golden retriever lean nose to nose by the fire.",
+    "poster": "posters/hearthlight.jpg",
+    "video": "pieces/902-hearthlight-a3/Story-902-A3.mp4",
+    "watch": "pieces/902-hearthlight-a3/Hearthlight-A3.html",
+    "makingOf": "pieces/902-hearthlight-a3/Hearthlight-Making-Of.html",
+    "source": "pieces/902-hearthlight-a3"
+  }
+]
+</script>
 <dialog id="screening" aria-labelledby="film-title">
   <header>
-    <h2 class="title" id="film-title">Hearthlight</h2>
+    <h2 class="title" id="film-title"></h2>
     <button class="chip" type="button" id="close-film">Close</button>
   </header>
-  <video controls playsinline preload="none" poster="posters/hearthlight.jpg" src="pieces/902-hearthlight-a3/Story-902-A3.mp4" aria-label="Hearthlight"></video>
-  <a href="pieces/902-hearthlight-a3/Hearthlight-A3.html">Open frame-by-frame player</a>
+  <video controls playsinline preload="none" aria-labelledby="film-title"></video>
+  <a>Open standalone player</a>
 </dialog>
 <p class="empty" id="empty" hidden>No animation matches these filters.</p>
 <h2>Earlier short pieces</h2>
@@ -139,19 +141,40 @@ const KINDS = [['all', 'All'], ['loop', 'Loops'], ['story', 'Stories'], ['film',
 const state = { subject: 'all', style: 'all', kind: 'all' };
 const $ = id => document.getElementById(id);
 // Standalone films participate in filters without taking a numbered story slot.
-const films = [{ el: $('hearthlight'), m: { subject: 'animals', style: 'Blender', kind: 'film' } }];
-const cards = [...films];
 const screening = $('screening');
 const movie = screening.querySelector('video');
-const watch = $('watch-hearthlight');
-watch.addEventListener('click', event => {
-  if (!screening.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
-  screening.showModal();
-  movie.play().catch(error => {
-    if (screening.open && error.name !== 'AbortError') location.assign(watch.href);
-  });
-});
+const films = JSON.parse($('films').textContent).map(m => makeCard({ ...m, kind: 'film' }));
+const cards = [...films];
+for (const card of films) $('grid').appendChild(card.el);
+
+function filmActions(m) {
+  const actions = el('div', 'film-actions');
+  const watch = el('a', 'watch', 'Watch');
+  watch.id = 'watch-' + m.slug;
+  watch.href = m.watch;
+  if (m.video && screening.showModal) {
+    watch.setAttribute('aria-haspopup', 'dialog');
+    watch.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      $('film-title').textContent = m.title;
+      screening.querySelector('a').href = watch.href;
+      movie.poster = m.poster;
+      movie.src = m.video;
+      screening.showModal();
+      movie.play().catch(error => {
+        if (screening.open && error.name !== 'AbortError') location.assign(watch.href);
+      });
+    });
+  }
+  const guide = el('a', '', 'Making Of');
+  guide.href = m.makingOf;
+  const source = el('a', '', 'Source');
+  source.href = 'https://github.com/az9713/christmas-videos/' +
+    (m.n ? 'blob/' : 'tree/') + 'main/' + m.source;
+  actions.append(watch, guide, source);
+  return actions;
+}
 $('close-film').addEventListener('click', () => screening.close());
 screening.addEventListener('close', () => {
   movie.pause();
@@ -180,25 +203,46 @@ function flatBlock(pal, title) {
 function makeCard(m) {
   const pad = pad3(m.n);
   const pal = PALETTES[m.palette] || PALETTES.midnight;
-  const link = document.createElement('a');
-  link.className = 'card';
-  link.href = `p/${pad}-${m.slug}.html`;
+  if (m.n) {
+    const name = `${pad}-${m.slug}`;
+    m = { ...m, watch: `p/${name}.html`, source: `src/${name}.js`, poster: `posters/${pad}.jpg` };
+  }
+  // The original Snowman story keeps its single-link card.
+  const original = m.n === 1;
+  const card = original ? el('a', 'card') : el('article', 'card film');
+  if (original) card.href = m.watch;
 
   const img = document.createElement('img');
   img.className = 'poster';
-  img.src = `posters/${pad}.jpg`;
+  img.src = m.poster;
   img.width = 640;
   img.height = 360;
-  img.loading = 'lazy';
-  img.alt = m.title;
+  if (m.n) img.loading = 'lazy';
+  img.alt = m.alt || m.title;
   img.addEventListener('error', () => img.replaceWith(flatBlock(pal, m.title)));
 
   const body = el('div', 'body');
   const tags = el('div', 'tags');
-  tags.append(el('span', 'tag', m.style), el('span', 'tag', m.kind), el('span', 'tag', `${m.dur} s`));
-  body.append(el('span', 'num', `No. ${pad}`), el('h2', 'title', m.title), el('p', 'caption', m.caption), tags);
-  link.append(img, body);
-  return { el: link, m };
+  for (const label of [m.style, m.n && m.kind, `${m.dur} s`, m.credit].filter(Boolean)) {
+    tags.append(el('span', 'tag', label));
+  }
+  const title = el('h2', 'title', m.title);
+  body.append(el('span', 'num', m.n ? `No. ${pad}` : 'Short film'), title, el('p', 'caption', m.caption), tags);
+  if (original) {
+    card.append(img, body);
+  } else {
+    card.id = m.slug;
+    title.id = m.slug + '-title';
+    card.setAttribute('aria-labelledby', title.id);
+    const cover = el('div', 'film-cover');
+    const play = el('span', 'play');
+    play.setAttribute('aria-hidden', 'true');
+    cover.append(img, play);
+    body.append(filmActions(m));
+    card.append(cover, body);
+  }
+  return { el: card, m };
+
 }
 
 function buildRow(containerId, options, key) {
@@ -257,7 +301,7 @@ async function load() {
     cards.push(card);
     $('grid').appendChild(card.el);
   }
-  $('total').textContent = `${items.length} of 100 stories finished · ${films.length} short film`;
+  $('total').textContent = `${items.length} of 100 stories finished · ${films.length} short film${films.length === 1 ? '' : 's'}`;
   $('status').hidden = true;
   render();
 }

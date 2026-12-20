@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
+import { checkFilms } from './check-films.mjs';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -81,5 +82,7 @@ ${safeScript(src)}
   console.log(`${id(e)}: built p/${id(e)}.html (${(Buffer.byteLength(html) / 1024).toFixed(0)} KB${libs.length ? ', inlined ' + libs.join(' ') : ''})`);
 }
 // The gallery shows only these numbers.
-fs.writeFileSync(path.join(ROOT, 'p', 'built.json'), JSON.stringify(manifest.filter(e => fs.existsSync(path.join(ROOT, 'p', id(e) + '.html'))).map(e => e.n)) + '\n');
+const numbers = manifest.filter(e => fs.existsSync(path.join(ROOT, 'p', id(e) + '.html'))).map(e => e.n);
+checkFilms(numbers, manifest);
+fs.writeFileSync(path.join(ROOT, 'p', 'built.json'), JSON.stringify(numbers) + '\n');
 process.exitCode = failed ? 1 : 0;
